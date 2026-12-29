@@ -1,7 +1,7 @@
 "use client"
 
-
 import { useState, useEffect, useCallback } from "react"
+import { usePathname } from "next/navigation"
 import { ModeToggle } from "./mode-toggle"
 import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
@@ -9,17 +9,20 @@ import { cn } from "@/lib/utils"
 import Link from "next/link"
 
 const navItems = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
-  { name: "Education", href: "#education" },
-  { name: "Contact Me", href: "#contact" },
+  { name: "Home", key: "home", href: "/#home" },
+  { name: "About", key: "about", href: "/#about" },
+  { name: "Experience", key: "experience", href: "/#experience" },
+  { name: "Projects", key: "projects", href: "/#projects" },
+  { name: "Education", key: "education", href: "/#education" },
+  { name: "Blog", key: "blog", href: "/blog" },
+  { name: "Contact Me", key: "contact", href: "/#contact" },
 ]
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("home")
+  const pathname = usePathname()
+  const isHome = pathname === "/"
 
   const determineActiveSection = useCallback(() => {
     const sections = ["home", "about", "experience", "skills", "projects", "lab", "education", "contact"]
@@ -38,13 +41,16 @@ export default function Header() {
   }, [])
 
   useEffect(() => {
+    if (!isHome) return
     const handleScroll = () => setActiveSection(determineActiveSection())
 
     window.addEventListener("scroll", handleScroll, { passive: true })
     setActiveSection(determineActiveSection())
 
     return () => window.removeEventListener("scroll", handleScroll)
-  }, [determineActiveSection])
+  }, [determineActiveSection, isHome])
+
+  const current = isHome ? activeSection : "blog"
 
   return (
     <header className="fixed top-0 z-50 w-full border-b border-border/60 bg-background/60 shadow-[0_1px_0_rgba(255,255,255,0.4)_inset] backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-background/55 dark:shadow-[0_1px_0_rgba(255,255,255,0.05)_inset]">
@@ -64,15 +70,15 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-6" aria-label="Main">
           <div className="flex items-center gap-1">
             {navItems.map((item) => {
-              const isActive = activeSection === item.href.substring(1)
+              const isActive = current === item.key
 
               return (
                 <Link
                   key={item.name}
                   href={item.href}
-                  aria-current={isActive ? "location" : undefined}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "relative px-3 py-2 text-[15px] transition-colors",
+                    "relative rounded-md px-3 py-2 text-[15px] transition-colors",
                     isActive ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
@@ -109,14 +115,14 @@ export default function Header() {
         <div id="mobile-nav" className="border-t border-border bg-background md:hidden">
           <nav className="container-page flex flex-col py-2" aria-label="Main">
             {navItems.map((item) => {
-              const isActive = activeSection === item.href.substring(1)
+              const isActive = current === item.key
 
               return (
                 <Link
                   key={item.name}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  aria-current={isActive ? "location" : undefined}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "py-3 text-base transition-colors",
                     isActive ? "font-medium text-primary" : "text-muted-foreground hover:text-foreground",
