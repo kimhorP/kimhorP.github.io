@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { usePathname } from "next/navigation"
 import { ModeToggle } from "./mode-toggle"
 import { Button } from "@/components/ui/button"
@@ -21,11 +21,12 @@ const navItems = [
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("home")
+  const progressRef = useRef<HTMLDivElement>(null)
   const pathname = usePathname()
   const isHome = pathname === "/"
 
   const determineActiveSection = useCallback(() => {
-    const sections = ["home", "about", "experience", "skills", "projects", "lab", "education", "contact"]
+    const sections = ["home", "about", "experience", "skills", "projects", "lab", "education", "writing", "contact"]
 
     for (let i = sections.length - 1; i >= 0; i--) {
       const section = document.getElementById(sections[i])
@@ -34,6 +35,7 @@ export default function Header() {
       if (rect.top <= 160 && rect.bottom >= 160) {
         if (sections[i] === "skills") return "experience"
         if (sections[i] === "lab") return "projects"
+        if (sections[i] === "writing") return "blog"
         return sections[i]
       }
     }
@@ -41,19 +43,36 @@ export default function Header() {
   }, [])
 
   useEffect(() => {
-    if (!isHome) return
-    const handleScroll = () => setActiveSection(determineActiveSection())
+    const updateProgress = () => {
+      const bar = progressRef.current
+      if (!bar) return
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+      bar.style.transform = `scaleX(${ratio})`
+    }
 
+    const handleScroll = () => {
+      updateProgress()
+      if (isHome) setActiveSection(determineActiveSection())
+    }
+
+    handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
-    setActiveSection(determineActiveSection())
+    window.addEventListener("resize", updateProgress)
 
-    return () => window.removeEventListener("scroll", handleScroll)
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+      window.removeEventListener("resize", updateProgress)
+    }
   }, [determineActiveSection, isHome])
 
   const current = isHome ? activeSection : "blog"
 
   return (
     <header className="fixed top-0 z-50 w-full border-b border-border/60 bg-background/60 shadow-[0_1px_0_rgba(255,255,255,0.4)_inset] backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-background/55 dark:shadow-[0_1px_0_rgba(255,255,255,0.05)_inset]">
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 overflow-hidden">
+        <div ref={progressRef} className="h-full w-full origin-left bg-primary" style={{ transform: "scaleX(0)" }} />
+      </div>
       <div className="container-page flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center" aria-label="Phoeurn Kimhor, home">
           <img
@@ -112,7 +131,7 @@ export default function Header() {
 
       {/* Mobile Navigation Menu */}
       {isOpen && (
-        <div id="mobile-nav" className="border-t border-border bg-background md:hidden">
+        <div id="mobile-nav" className="menu-in border-t border-border bg-background md:hidden">
           <nav className="container-page flex flex-col py-2" aria-label="Main">
             {navItems.map((item) => {
               const isActive = current === item.key

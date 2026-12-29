@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import BackToTop from "@/components/back-to-top"
 import NoScriptStyles from "@/components/noscript-styles"
 import { personJsonLd } from "@/lib/site"
 
@@ -55,6 +56,7 @@ export default function ClientLayout({
             <Header />
             <main className="flex-1 relative z-10">{children}</main>
             <Footer />
+            <BackToTop />
           </div>
         </ThemeProvider>
       </body>

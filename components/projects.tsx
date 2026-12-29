@@ -196,7 +196,7 @@ export default function Projects() {
           })}
         </div>
 
-        <ul className="mt-7 border-t border-border">
+        <ul key={active} className="list-in mt-7 border-t border-border">
           {visible.map((project) => (
             <li key={project.title} className="border-b border-border py-5">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">

@@ -103,7 +103,7 @@ export default function Lab() {
           What I founded: a Khmer studio building tools for public use. Selected public projects:
         </p>
 
-        <ul className="mt-7 border-t border-border">
+        <ul className="list-in mt-7 border-t border-border">
           {labProjects.map((project) => (
             <li key={project.title} className="border-b border-border py-5">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
