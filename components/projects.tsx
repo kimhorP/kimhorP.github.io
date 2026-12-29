@@ -60,6 +60,9 @@ const projects: Project[] = [
     category: "AI / ML",
     codeLink: "https://github.com/kimhorP/khmer-textgen-web",
     liveLink: null,
+    image: withBase("/projects/khmer-text-generation.jpg"),
+    imageAlt: "Khmer Text Generation GitHub repository card",
+    imageFit: "contain",
   },
   {
     title: "Khmer PII",
@@ -68,14 +71,9 @@ const projects: Project[] = [
     category: "AI / ML",
     codeLink: "https://github.com/kimhorP/khmer-pii",
     liveLink: "https://pypi.org/project/khmer-pii/",
-  },
-  {
-    title: "ABA Telegram ETL",
-    description: "Telegram-to-PostgreSQL ETL for ABA KHQR payment notifications.",
-    tags: ["Python", "ETL", "PostgreSQL", "Telegram"],
-    category: "Data Engineering",
-    codeLink: "https://github.com/kimhorP/aba-telegram-etl",
-    liveLink: null,
+    image: withBase("/projects/khmer-pii.jpg"),
+    imageAlt: "Khmer PII GitHub repository card",
+    imageFit: "contain",
   },
   {
     title: "Khmer Text Summarization",
@@ -84,6 +82,9 @@ const projects: Project[] = [
     category: "AI / ML",
     codeLink: "https://github.com/kimhorP/khmer-text-summarization",
     liveLink: null,
+    image: withBase("/projects/khmer-text-summarization.jpg"),
+    imageAlt: "Khmer Text Summarization GitHub repository card",
+    imageFit: "contain",
   },
   {
     title: "Khmer Text Style Transfer",
@@ -92,6 +93,9 @@ const projects: Project[] = [
     category: "AI / ML",
     codeLink: "https://github.com/kimhorP/khmer-text-style-transfer",
     liveLink: null,
+    image: withBase("/projects/khmer-text-style-transfer.jpg"),
+    imageAlt: "Khmer Text Style Transfer GitHub repository card",
+    imageFit: "contain",
   },
   {
     title: "ETL Superstore",
@@ -110,6 +114,9 @@ const projects: Project[] = [
     category: "AI / ML",
     codeLink: "https://github.com/kimhorP/cambodia-inflation-rate-forecasting",
     liveLink: null,
+    image: withBase("/projects/cambodia-inflation-rate-forecasting.jpg"),
+    imageAlt: "Cambodia Inflation Forecasting GitHub repository card",
+    imageFit: "contain",
   },
 ]
 

@@ -22,6 +22,18 @@ const labProjects: LabProject[] = [
     description: "Python CLI that extracts audio and builds word-by-word Khmer subtitles for video editors.",
     tags: ["Python", "Gemini", "Subtitles"],
     codeLink: "https://github.com/morodoklab/khmersub",
+    image: withBase("/projects/khmer-sub.jpg"),
+    imageAlt: "Khmer Sub GitHub repository card",
+    imageFit: "contain",
+  },
+  {
+    title: "ABA Telegram ETL",
+    description: "Extract ABA KHQR payment notifications from Telegram, parse SMS into structured data, and load into PostgreSQL.",
+    tags: ["Python", "ETL", "PostgreSQL", "Telegram"],
+    codeLink: "https://github.com/morodoklab/aba-telegram-etl",
+    image: withBase("/projects/aba-telegram-etl.jpg"),
+    imageAlt: "ABA Telegram ETL GitHub repository card",
+    imageFit: "contain",
   },
   {
     title: "Telegram Group Spinner",
