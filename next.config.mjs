@@ -1,14 +1,8 @@
 /** @type {import('next').NextConfig} */
-const isGithubActions = process.env.GITHUB_ACTIONS === 'true'
-const repo = '/portfolio'
-const basePath = isGithubActions ? repo : ''
-
 const nextConfig = {
   output: 'export',
-  basePath,
-  assetPrefix: basePath ? `${basePath}/` : '',
   env: {
-    NEXT_PUBLIC_BASE_PATH: basePath,
+    NEXT_PUBLIC_BASE_PATH: '',
   },
   eslint: {
     ignoreDuringBuilds: true,

@@ -1,4 +1,4 @@
-export const SITE_URL = "https://kimhorp.github.io/portfolio"
+export const SITE_URL = "https://kimhorp.github.io"
 export const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
