@@ -14,7 +14,7 @@ export default function Experience() {
     {
       title: "Staff, Financial Performance Management Unit",
       company: "FTB Bank",
-      period: "Feb 2026 - Nov 2026",
+      period: "Feb 2026 - Dec 2026",
       achievements: [
         "Automated recurring financial reports with VBA, cutting processing time by up to 75%",
         "Built a Power BI dashboard replacing PowerPoint and Excel reports",

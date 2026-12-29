@@ -22,14 +22,16 @@ export default function Header() {
   const [activeSection, setActiveSection] = useState("home")
 
   const determineActiveSection = useCallback(() => {
-    const sections = ["home", "about", "experience", "skills", "projects", "education", "contact"]
+    const sections = ["home", "about", "experience", "skills", "projects", "lab", "education", "contact"]
 
     for (let i = sections.length - 1; i >= 0; i--) {
       const section = document.getElementById(sections[i])
       if (!section) continue
       const rect = section.getBoundingClientRect()
       if (rect.top <= 160 && rect.bottom >= 160) {
-        return sections[i] === "skills" ? "experience" : sections[i]
+        if (sections[i] === "skills") return "experience"
+        if (sections[i] === "lab") return "projects"
+        return sections[i]
       }
     }
     return "home"
@@ -45,7 +47,7 @@ export default function Header() {
   }, [determineActiveSection])
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-border/70 bg-background/85 backdrop-blur">
+    <header className="fixed top-0 z-50 w-full border-b border-border/60 bg-background/60 shadow-[0_1px_0_rgba(255,255,255,0.4)_inset] backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-background/55 dark:shadow-[0_1px_0_rgba(255,255,255,0.05)_inset]">
       <div className="container-page flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center" aria-label="Phoeurn Kimhor, home">
           <img

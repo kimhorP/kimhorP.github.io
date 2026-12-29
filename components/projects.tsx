@@ -62,6 +62,14 @@ const projects: Project[] = [
     liveLink: null,
   },
   {
+    title: "Khmer PII",
+    description: "Redact and pseudonymize Khmer and mixed-script PII before text goes to an LLM or agent.",
+    tags: ["Python", "Privacy", "Khmer", "NLP"],
+    category: "AI / ML",
+    codeLink: "https://github.com/kimhorP/khmer-pii",
+    liveLink: "https://pypi.org/project/khmer-pii/",
+  },
+  {
     title: "ABA Telegram ETL",
     description: "Telegram-to-PostgreSQL ETL for ABA KHQR payment notifications.",
     tags: ["Python", "ETL", "PostgreSQL", "Telegram"],
@@ -105,59 +113,7 @@ const projects: Project[] = [
   },
 ]
 
-const labProjects: Project[] = [
-  {
-    title: "Khmer Sub",
-    description: "Python CLI that extracts audio and builds word-by-word Khmer subtitles for video editors.",
-    tags: ["Python", "Gemini", "Subtitles"],
-    category: "AI / ML",
-    codeLink: "https://github.com/morodoklab/khmersub",
-    liveLink: null,
-  },
-  {
-    title: "Telegram Group Spinner",
-    description: "Telegram bot that splits a class into random, even project groups with one command.",
-    tags: ["Python", "Telegram Bot"],
-    category: "Bots & Automation",
-    codeLink: "https://github.com/morodoklab/telegram-group-spinner",
-    liveLink: null,
-    image: withBase("/projects/telegram-group-spinner.svg"),
-    imageAlt: "Telegram Group Spinner logo",
-    imageFit: "contain",
-  },
-  {
-    title: "Brain Dump",
-    description: "Zepp OS voice-notes app for Amazfit watches: record, transcribe, and sync notes to the phone.",
-    tags: ["TypeScript", "Zepp OS", "ASR"],
-    category: "Bots & Automation",
-    codeLink: "https://github.com/morodoklab/brain-dump",
-    liveLink: null,
-    image: withBase("/projects/brain-dump.png"),
-    imageAlt: "Brain Dump recording screen on an Amazfit watch",
-  },
-  {
-    title: "Khmer Lunar Calendar",
-    description: "Khmer lunar calendar for Amazfit watches on Zepp OS, with pre-rendered Khmer text.",
-    tags: ["Zepp OS", "Khmer"],
-    category: "Full Stack",
-    codeLink: "https://github.com/morodoklab/zepp-khmer-lunar-calendar",
-    liveLink: null,
-    image: withBase("/projects/zepp-khmer-lunar-calendar.jpg"),
-    imageAlt: "Khmer Lunar Calendar watch app mockup",
-  },
-  {
-    title: "Khmer Zepp Watchface",
-    description: "Khmer-inspired watch face for Amazfit watches built around an Angkor-style motif.",
-    tags: ["Zepp OS", "Design"],
-    category: "Full Stack",
-    codeLink: "https://github.com/morodoklab/khmer-zepp-watchface",
-    liveLink: null,
-    image: withBase("/projects/khmer-zepp-watchface.jpg"),
-    imageAlt: "Khmer Zepp watchface with Angkor-style motif",
-  },
-]
-
-const gallery: LightboxImage[] = [...projects, ...labProjects]
+const gallery: LightboxImage[] = projects
   .filter((project) => project.image)
   .map((project) => ({
     src: project.image as string,
@@ -277,56 +233,6 @@ export default function Projects() {
           ))}
         </ul>
 
-        <div className="mt-16">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <div className="flex items-center gap-3">
-              <img
-                src={withBase("/projects/morodoklab.png")}
-                alt=""
-                width={40}
-                height={40}
-                className="h-10 w-10 rounded-md"
-                aria-hidden="true"
-              />
-              <h3 className="text-xl font-semibold">Morodok Lab</h3>
-            </div>
-            <Link
-              href="https://github.com/morodoklab"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-link text-sm"
-            >
-              github.com/morodoklab
-            </Link>
-          </div>
-          <p className="mt-2 max-w-xl text-muted-foreground">
-            I founded Morodok Lab, a Khmer studio building tools for public use. Selected projects:
-          </p>
-
-          <ul className="mt-5 border-t border-border">
-            {labProjects.map((project) => (
-              <li key={project.title} className="border-b border-border py-5">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
-                  <ProjectThumb project={project} onOpen={openMedia} />
-                  <div className="min-w-0 flex-1">
-                    <h4 className="font-semibold">
-                      <Link
-                        href={project.codeLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-6 items-center underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary"
-                      >
-                        {project.title}
-                      </Link>
-                    </h4>
-                    <p className="mt-0.5 text-muted-foreground">{project.description}</p>
-                    <p className="mt-2 font-mono text-xs text-muted-foreground">{project.tags.join(", ")}</p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
 
       <Lightbox images={gallery} index={activeImage} onClose={() => setActiveImage(null)} onIndexChange={setActiveImage} />
