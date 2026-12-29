@@ -8,6 +8,8 @@ export type Post = {
   date: string // ISO date, e.g. "2026-12-29"
   summary: string
   tags?: string[]
+  image?: string
+  imageAlt?: string
   blocks: PostBlock[]
 }
 
@@ -19,6 +21,9 @@ export const posts: Post[] = [
     summary:
       "A short guide to detecting, redacting, and pseudonymizing Khmer and mixed-script personal data before text goes to a model or agent.",
     tags: ["Khmer", "Privacy", "NLP", "Python"],
+    image: "/projects/khmer-pii.jpg",
+    imageAlt:
+      "GitHub card for kimhorP/khmer-pii: redact and pseudonymize Khmer and mixed-script PII before text goes to an LLM or agent",
     blocks: [
       {
         type: "p",

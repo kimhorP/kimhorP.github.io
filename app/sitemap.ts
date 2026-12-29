@@ -5,16 +5,21 @@ import { posts } from "@/lib/posts"
 export const dynamic = "force-static"
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Use the newest post date so lastModified only moves when content changes,
+  // instead of on every build.
+  const latestPost = posts.reduce((latest, post) => (post.date > latest ? post.date : latest), "")
+  const lastModified = latestPost ? new Date(`${latestPost}T00:00:00Z`) : undefined
+
   return [
     {
       url: `${SITE_URL}/`,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: `${SITE_URL}/blog/`,
-      lastModified: new Date(),
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
