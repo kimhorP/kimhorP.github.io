@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">Phoeurn Kimhor favicon</title>
+  <desc>Simplified 8x8 cut for favicons and 16-48 px sizes. Opaque tile, solid white K.</desc>
+  <path fill="#0F1F18" d="M0 0H128V128H0Z"/>
+  <path fill="#FFFFFF" d="M16 32H48V112H16ZM48 64H64V80H48ZM64 48H80V96H64ZM80 32H96V64H80ZM80 80H96V112H80ZM96 32H112V48H96ZM96 96H112V112H96Z"/>
+  <path fill="#2FDA6E" d="M0 0H16V32H0ZM16 0H112V16H16ZM112 0H128V32H112Z"/>
+</svg>

@@ -1,68 +1,52 @@
-"use client"
-
 import { Button } from "@/components/ui/button"
 import { Github, Linkedin, Mail } from "lucide-react"
 import Link from "next/link"
 import MinecraftCharacter from "@/components/minecraft-character"
-import { motion } from "framer-motion"
 
 export default function Hero() {
   return (
-    <section id="home" className="relative py-6 md:py-12">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[1fr_minmax(260px,360px)] md:gap-10 lg:grid-cols-[1fr_400px]">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
-              Hi, I&apos;m <span className="gradient-text">Phoeurn Kimhor</span>
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              <span>Data Scientist / AI Engineer</span>
-            </p>
-            <div className="mt-3 flex gap-2">
-              <Button asChild size="sm" className="rounded-full">
-                <Link href="#contact">Get In Touch</Link>
-              </Button>
-              <Button variant="ghost" size="icon" asChild>
+    <section id="home" className="pb-16 pt-10 sm:pb-24 sm:pt-16">
+      <div className="container-page grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+        <div>
+          <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+            Hi, I&apos;m Phoeurn Kimhor.
+          </h1>
+          <p className="mt-3 font-mono text-base text-primary">Data Scientist &amp; AI Engineer</p>
+          <p className="mt-4 max-w-xl text-lg text-muted-foreground">
+            I build machine learning models, analytics pipelines, and tools for Khmer data. Based in Phnom Penh, Cambodia.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Button asChild size="lg" className="h-11 px-5 text-base">
+              <Link href="#contact">Get in touch</Link>
+            </Button>
+            <div className="flex items-center gap-1">
+              <Button variant="ghost" size="icon" className="h-11 w-11" asChild>
                 <Link href="https://github.com/kimhorP" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                   <Github className="h-5 w-5" />
                 </Link>
               </Button>
-              <Button variant="ghost" size="icon" asChild>
+              <Button variant="ghost" size="icon" className="h-11 w-11" asChild>
                 <Link href="https://www.linkedin.com/in/kimhor-phoeurn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                   <Linkedin className="h-5 w-5" />
                 </Link>
               </Button>
-              <Button variant="ghost" size="icon" asChild>
+              <Button variant="ghost" size="icon" className="h-11 w-11" asChild>
                 <Link href="mailto:phoeurnkimhor@gmail.com" aria-label="Email">
                   <Mail className="h-5 w-5" />
                 </Link>
               </Button>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-[260px] md:max-w-none">
-            <motion.figure
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.5 }}
-              className="relative mx-auto mb-6 w-fit max-w-full rounded-lg border border-primary/40 bg-card px-4 py-2.5 text-center shadow-sm"
-            >
-              <p className="text-xs leading-relaxed sm:text-sm">
-                <span className="text-primary">&ldquo;</span>
-                Without data, you&apos;re just a person with an opinion.
-                <span className="text-primary">&rdquo;</span>
-              </p>
-              <figcaption className="mt-1 text-[10px] uppercase tracking-widest text-muted-foreground">
-                Thomas Redman
-              </figcaption>
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-primary/40 bg-card"
-              />
-            </motion.figure>
-            <div className="relative aspect-square w-full">
-              <MinecraftCharacter className="absolute inset-0 h-full w-full" />
-            </div>
-          </div>
+
+          <blockquote className="mt-8 max-w-md border-l-2 border-primary pl-4">
+            <p className="text-base">&ldquo;Without data, you&apos;re just a person with an opinion.&rdquo;</p>
+            <footer className="mt-1 font-mono text-xs text-muted-foreground">Thomas Redman</footer>
+          </blockquote>
+        </div>
+
+        <div className="relative mx-auto aspect-square w-full max-w-[280px] md:max-w-none">
+          <MinecraftCharacter className="h-full w-full" />
         </div>
       </div>
     </section>

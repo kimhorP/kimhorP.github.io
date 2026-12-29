@@ -1,19 +1,27 @@
 "use client"
 
 import type React from "react"
-import { Mona_Sans as FontSans } from "next/font/google"
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
-import AnimatedBackground from "@/components/animated-background"
 import NoScriptStyles from "@/components/noscript-styles"
 import { personJsonLd } from "@/lib/site"
 
-const fontSans = FontSans({
+const fontSans = IBM_Plex_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
+  display: "swap",
+})
+
+const fontMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
 })
 
 export default function ClientLayout({
@@ -29,17 +37,14 @@ export default function ClientLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <style jsx global>{`
-          :root {
-            --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, "Roboto Mono", Menlo, Monaco, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-          }
-          
-          body {
-            font-family: var(--font-mono);
-          }
-        `}</style>
       </head>
-      <body className={cn("min-h-screen bg-background font-mono antialiased", fontSans.variable)}>
+      <body
+        className={cn(
+          "min-h-screen bg-background font-sans antialiased",
+          fontSans.variable,
+          fontMono.variable,
+        )}
+      >
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           <div className="relative flex min-h-screen flex-col overflow-hidden">
             <noscript>
@@ -47,7 +52,6 @@ export default function ClientLayout({
                 For the best experience, please enable JavaScript. Some features may be limited without it.
               </div>
             </noscript>
-            <AnimatedBackground />
             <Header />
             <main className="flex-1 relative z-10">{children}</main>
             <Footer />

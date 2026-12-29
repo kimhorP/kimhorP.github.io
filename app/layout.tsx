@@ -25,7 +25,10 @@ export const metadata: Metadata = {
   authors: [{ name: "Phoeurn Kimhor" }],
   creator: "Phoeurn Kimhor",
   icons: {
-    icon: [{ url: `${base}/favicon.png`, type: "image/png" }],
+    icon: [
+      { url: `${base}/favicon.svg`, type: "image/svg+xml" },
+      { url: `${base}/favicon.png`, type: "image/png" },
+    ],
     apple: [{ url: `${base}/apple-touch-icon.png` }],
   },
   openGraph: {

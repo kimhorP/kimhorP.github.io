@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-labelledby="title">
+  <title id="title">Phoeurn Kimhor logo: grass-topped block with K cut out (icon)</title>
+  <desc>Opaque icon version: K filled white so the mark works on any background.</desc>
+    <path fill="#0F1F18" d="M0 0H320V320H0Z"/>
+    <path fill="#FFFFFF" d="M64 64H128V288H64ZM128 128H160V224H128ZM160 96H192V160H160ZM160 192H192V256H160ZM192 64H224V128H192ZM192 224H224V288H192ZM224 64H256V96H224ZM224 256H256V288H224Z"/>
+    <path fill="#2FDA6E" d="M0 0H32V96H0ZM32 0H64V64H32ZM64 0H256V32H64ZM256 0H288V64H256ZM288 0H320V96H288Z"/>
+</svg>
