@@ -6,11 +6,6 @@ import Lightbox, { type LightboxImage } from "@/components/lightbox"
 
 const recognition = [
   {
-    title: "Languages",
-    description: "Khmer (native), English (professional), French (DELF B1)",
-    images: [{ src: withBase("/certificates/languages-delf.jpg"), alt: "DELF B1 French certificate" }],
-  },
-  {
     title: "Award",
     description: "Top 8 Finalist, Techno Innovation Cambodia Challenge 2024",
     images: [{ src: withBase("/certificates/award-technovation.jpg"), alt: "Technovation Cambodia Challenge 2024 award ceremony" }],

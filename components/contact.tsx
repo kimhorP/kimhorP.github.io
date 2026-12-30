@@ -32,11 +32,16 @@ export default function Contact() {
       <div className="container-page">
         <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Get in touch</h2>
         <p className="mt-3 max-w-xl text-muted-foreground">
-          Open to internships, research collaborations, and data work. Email is the fastest way to reach me.
+          Open to full-time roles, research collaborations, and data work. Telegram is the fastest way to reach me.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <Button asChild size="lg" className="h-11 px-5 text-base">
+            <a href="https://t.me/kimhorP" target="_blank" rel="noopener noreferrer">
+              <Send className="mr-1 h-4 w-4" /> Telegram
+            </a>
+          </Button>
+          <Button variant="outline" size="lg" className="h-11 px-5 text-base" asChild>
             <a href={`mailto:${EMAIL}`}>
               <Mail className="mr-1 h-4 w-4" /> Email me
             </a>
@@ -51,11 +56,6 @@ export default function Contact() {
           >
             {copied ? <Check className="mr-1 h-4 w-4" /> : <Copy className="mr-1 h-4 w-4" />}
             {copied ? "Copied" : "Copy email"}
-          </Button>
-          <Button variant="outline" size="lg" className="h-11 px-5 text-base" asChild>
-            <a href="https://t.me/kimhorP" target="_blank" rel="noopener noreferrer">
-              <Send className="mr-1 h-4 w-4" /> Telegram
-            </a>
           </Button>
           <Button variant="outline" size="lg" className="h-11 px-5 text-base" asChild>
             <a href="https://github.com/kimhorP" target="_blank" rel="noopener noreferrer">

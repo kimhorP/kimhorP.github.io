@@ -13,12 +13,13 @@ export default function Experience() {
     },
     {
       title: "Staff, Financial Performance Management Unit",
-      company: "FTB Bank",
+      company: "Foreign Trade Bank of Cambodia (FTB)",
       period: "Feb 2026 - Dec 2026",
       achievements: [
-        "Automated recurring financial reports with VBA, cutting processing time by up to 75%",
-        "Built a Power BI dashboard replacing PowerPoint and Excel reports",
-        "Standardized reporting templates and tracked budget against actuals",
+        "Automated the daily management dashboard in VBA, reducing preparation time from 2 hours to 20 minutes",
+        "Automated financial reports to the National Bank of Cambodia (NBC)",
+        "Automated reconciliation between Bakong payment data and core banking data from T24",
+        "Built Power BI dashboards to replace PowerPoint-based reporting for management",
       ],
     },
     {
