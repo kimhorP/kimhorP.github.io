@@ -23,20 +23,6 @@ export type Project = {
   imageFit?: "cover" | "contain"
 }
 
-export type LabProject = {
-  title: string
-  description: string
-  status: ProjectStatus
-  tags: string[]
-  codeLink: string
-  liveLink?: string
-  liveLabel?: string
-  collaborator?: { name: string; url: string }
-  image?: string
-  imageAlt?: string
-  imageFit?: "cover" | "contain"
-}
-
 export const projects: Project[] = [
   {
     title: "Lek AI",
@@ -274,78 +260,4 @@ export const projects: Project[] = [
     imageFit: "contain",
   },
 
-]
-
-export const labProjects: LabProject[] = [
-  {
-    title: "Khmer Sub",
-    description: "Python CLI that extracts audio and builds word-by-word Khmer subtitles for video editors.",
-    status: "Bot / CLI",
-    tags: ["Python", "Gemini", "Subtitles"],
-    codeLink: "https://github.com/morodoklab/khmersub",
-    image: withBase("/projects/khmer-sub.jpg"),
-    imageAlt: "Khmer Sub GitHub repository card",
-    imageFit: "contain",
-  },
-  {
-    title: "ABA Telegram ETL",
-    description:
-      "Extract ABA KHQR payment notifications from Telegram, parse SMS into structured data, and load into PostgreSQL.",
-    status: "Data / BI",
-    tags: ["Python", "ETL", "PostgreSQL"],
-    codeLink: "https://github.com/morodoklab/aba-telegram-etl",
-    image: withBase("/projects/aba-telegram-etl.jpg"),
-    imageAlt: "ABA Telegram ETL GitHub repository card",
-    imageFit: "contain",
-  },
-  {
-    title: "Telegram Group Spinner",
-    description: "Telegram bot that splits a class into random, even project groups with one command.",
-    status: "Bot / CLI",
-    tags: ["Python", "Telegram Bot"],
-    codeLink: "https://github.com/morodoklab/telegram-group-spinner",
-    collaborator: { name: "Rajame PHOEUN", url: "https://github.com/jame-xplore" },
-    image: withBase("/projects/telegram-group-spinner.svg"),
-    imageAlt: "Telegram Group Spinner logo",
-    imageFit: "contain",
-  },
-  {
-    title: "BusWatch",
-    description: "Telegram bot that monitors bus ticket availability and alerts before departures sell out.",
-    status: "Bot / CLI",
-    tags: ["Python", "Telegram Bot", "Automation"],
-    codeLink: "https://github.com/morodoklab/buswatch",
-    liveLink: "https://t.me/buswatch_bot",
-    liveLabel: "Telegram Bot",
-    image: withBase("/projects/buswatch.png"),
-    imageAlt: "BusWatch logo",
-    imageFit: "contain",
-  },
-  {
-    title: "Brain Dump",
-    description: "Zepp OS voice-notes app for Amazfit watches: record, transcribe, and sync notes to the phone.",
-    status: "Watch App",
-    tags: ["TypeScript", "Zepp OS", "ASR"],
-    codeLink: "https://github.com/morodoklab/brain-dump",
-    image: withBase("/projects/brain-dump.jpg"),
-    imageAlt: "Brain Dump logo",
-  },
-  {
-    title: "Khmer Lunar Calendar",
-    description: "Khmer lunar calendar for Amazfit watches on Zepp OS, with pre-rendered Khmer text.",
-    status: "Watch App",
-    tags: ["Zepp OS", "Khmer"],
-    codeLink: "https://github.com/morodoklab/zepp-khmer-lunar-calendar",
-    image: withBase("/projects/zepp-khmer-lunar-calendar.jpg"),
-    imageAlt: "Khmer Lunar Calendar logo",
-  },
-  {
-    title: "Khmer Zepp Watchface",
-    description: "Khmer-inspired watch face for Amazfit watches built around a Khmer village scene.",
-    status: "Watch App",
-    tags: ["Zepp OS", "Design"],
-    codeLink: "https://github.com/morodoklab/khmer-zepp-watchface",
-    image: withBase("/projects/khmer-zepp-watchface.jpg"),
-    imageAlt: "Khmer Zepp watchface with a stilted-house village illustration",
-  },
 ]

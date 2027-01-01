@@ -26,7 +26,7 @@ export default function Header() {
   const isHome = pathname === "/"
 
   const determineActiveSection = useCallback(() => {
-    const sections = ["home", "about", "experience", "skills", "projects", "lab", "education", "writing", "contact"]
+    const sections = ["home", "about", "experience", "skills", "projects", "founded", "education", "writing", "contact"]
 
     for (let i = sections.length - 1; i >= 0; i--) {
       const section = document.getElementById(sections[i])
@@ -34,7 +34,7 @@ export default function Header() {
       const rect = section.getBoundingClientRect()
       if (rect.top <= 160 && rect.bottom >= 160) {
         if (sections[i] === "skills") return "experience"
-        if (sections[i] === "lab") return "projects"
+        if (sections[i] === "founded") return "projects"
         if (sections[i] === "writing") return "blog"
         return sections[i]
       }
